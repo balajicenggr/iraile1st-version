@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — IraIle</title>
+  <link rel="icon" type="image/png" href="logo6.png">
+  
+  <!-- ANTHROPIC TECH EDITORIAL TYPOGRAPHY -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f6f3ee; 
+      --dark: #191919; 
+      --card-bg: #ffffff; 
+      --text: #191919;
+      --muted: #666666; 
+      --border: rgba(25, 25, 25, 0.08); 
+      --accent-glow: rgba(25, 25, 25, 0.01);
+      --max-width: 1300px;
+      --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* PREMIUM GRID LINES */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(25, 25, 25, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(25, 25, 25, 0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* PREMIUM TOP NAVIGATION BAR */
+    nav {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      padding: clamp(14px, 2vw, 22px) clamp(20px, 5vw, 60px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(246, 243, 238, 0.85);
+      border-bottom: 0px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 1100;
+      color: var(--dark);
+    }
+
+    .logo img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    .logo h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--dark);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--dark);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 1200;
+      color: var(--text);
+      padding: 6px;
+      transition: var(--transition);
+    }
+
+    /* RESPONSIVE MOBILE DRAWERS */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(25, 25, 25, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 998;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(340px, 85vw);
+      height: 100%;
+      background: #fbfaf8;
+      border-left: 1px solid var(--border);
+      padding: 100px 30px;
+      transition: var(--transition);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sidebar.active {
+      right: 0;
+    }
+
+    .sidebar a {
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 400;
+      padding: 14px 20px;
+      border-radius: 8px;
+      background: rgba(25, 25, 25, 0.01);
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: rgba(25, 25, 25, 0.03);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-size: 16px;
+      cursor: pointer;
+      color: var(--muted);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .close-btn:hover {
+      color: var(--text);
+      border-color: rgba(25, 25, 25, 0.3);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 180px clamp(24px, 5vw, 60px) 60px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      max-width: 950px;
+      margin: auto;
+      font-size: clamp(34px, 4.8vw, 64px);
+      line-height: 1.15;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+      font-weight: 500;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 24px auto 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: clamp(15px, 1vw, 18px);
+    }
+
+    /* IMAGES AND CARDS ALIGNMENT */
+    .section {
+      padding: 60px clamp(24px, 5vw, 60px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-container {
+      max-width: 1300px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 60px;
+      align-items: center;
+    }
+
+    .section-text h2 {
+      font-size: clamp(28px, 3.5vw, 48px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.01em;
+      font-weight: 500;
+    }
+
+    .section-text p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      filter: grayscale(0.1) contrast(1.02);
+      transition: var(--transition);
+    }
+
+    .image-wrapper:hover img {
+      transform: scale(1.02);
+      filter: grayscale(0) contrast(1);
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg); 
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      gap: 24px;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: rgba(25, 25, 25, 0.2);
+      box-shadow: 0 10px 30px rgba(25, 25, 25, 0.02);
+    }
+
+    .icon {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      background: rgba(25, 25, 25, 0.03);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .card-content {
+      flex: 1;
+    }
+
+    .card-content h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+    }
+
+    .card-content p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* VALUES SECTION */
+    .values {
+      padding: 60px clamp(24px, 5vw, 60px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .values-container {
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .values-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .values-header h2 {
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .values-header p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .value-box {
+      background: var(--card-bg); 
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 32px;
+      transition: var(--transition);
+    }
+
+    .value-box:hover {
+      border-color: rgba(25, 25, 25, 0.2);
+      box-shadow: 0 10px 30px rgba(25, 25, 25, 0.02);
+    }
+
+    .value-box i {
+      font-size: 20px;
+      margin-bottom: 20px;
+      display: inline-block;
+      color: var(--text);
+    }
+
+    .value-box h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+    }
+
+    .value-box p {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    /* CONTACT SECTION */
+    .contact {
+      padding: 60px clamp(24px, 5vw, 60px) 100px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-container {
+      max-width: 1300px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px 60px;
+      align-items: start;
+    }
+
+    .contact-left h2 {
+      font-size: clamp(28px, 3.5vw, 48px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.01em;
+      font-weight: 500;
+    }
+
+    .contact-left p {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: underline;
+      transition: var(--transition);
+    }
+
+    .contact-link:hover {
+      opacity: 0.7;
+      transform: translateX(4px);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 10px clamp(10px, 5vw, 50px);
+      background: var(--text);
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .footer-container {
+      max-width: var(--max-width);
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .social {
+      display: flex;
+      gap: 20px;
+    }
+
+    .social a {
+      font-size: 10px;
+      color: var(--muted);
+      transition: var(--transition);
+    }
+
+    .social a:hover {
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    /* RESPONSIVE VIEWPORTS */
+    @media(max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .hero {
+        padding: 140px 24px 40px;
+      }
+
+      .section,
+      .values,
+      .contact {
+        padding: 48px 24px;
+      }
+
+      .section-container,
+      .contact-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .image-wrapper {
+        min-height: 280px;
+        height: 280px;
+      }
+
+      .values-header {
+        margin-bottom: 36px;
+        text-align: left;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .footer-container {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 20px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .card {
+        flex-direction: column;
+        gap: 16px;
+        padding: 24px;
+      }
+
+      .icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 6px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MOBILE SIDEBAR DRAWERS -->
+  <div class="overlay" id="overlay"></div>
+
+  <div class="sidebar" id="sidebar">
+    <div class="close-btn" id="closeBtn">
+      <i class="fas fa-times"></i>
+    </div>
+    <a href="index.html" class="sidebar-link">Home</a>
+    <a href="Learn_about.html" class="sidebar-link active">About</a>
+    <a href="index.html#pillars" class="sidebar-link">Our Vision</a>
+    <a href="index.html#solutions" class="sidebar-link">Our Solutions</a>
+    <a href="products.html" class="sidebar-link">Products</a>
+    <a href="careers.html" class="sidebar-link">Careers</a>
+    <a href="blog.html" class="sidebar-link">Blog</a>
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo6.png" alt="IraIle Logo">
+        <h1>IraIle.</h1>
+      </div>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="Learn_about.html" class="active">About</a> 
+        <a href="index.html#pillars">Our Vision</a>
+        <a href="index.html#solutions">Our Solutions</a>
+        <a href="products.html">Products</a>
+        <a href="careers.html">Careers</a>
+        <a href="blog.html">Blog</a>
+      </div>
+
+      <div class="hamburger" id="hamburgerBtn">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>Engineering the future of artificial intelligence and intelligent systems.</h1>
+    <p>
+      IraIle is a future-focused technology company building AI-powered
+      products, automation systems, scalable digital infrastructure,
+      and next-generation experiences for businesses and creators.
+    </p>
+  </section>
+
+  <!-- MISSION SECTION -->
+  <section class="section">
+    <div class="section-container">
+      <div class="section-text">
+        <h2>Our Mission</h2>
+        <p>
+          Our mission is to simplify complexity through intelligent
+          technology and build systems that empower innovation,
+          creativity, and digital transformation.
+        </p>
+        <p>
+          We design scalable AI products and automation solutions
+          that help people and businesses move faster into the future.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="icon">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <div class="card-content">
+            <h3>AI Innovation</h3>
+            <p>Building advanced artificial intelligence systems, automation platforms, and intelligent digital products.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div class="card-content">
+            <h3>Automation</h3>
+            <p>Designing efficient digital workflows and scalable systems that improve productivity and performance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION SECTION -->
+  <section class="section">
+    <div class="section-container">
+      <div class="image-wrapper">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=80" alt="Dynamic creative tech workspace ecosystem layout grid">
+      </div>
+
+      <div class="section-text">
+        <h2>Our Vision</h2>
+        <p>Our vision is to become a globally recognized leader in intelligent digital systems and future technology.</p>
+        <p>We believe the future belongs to technologies that combine human creativity with artificial intelligence in meaningful and responsible ways.</p>
+        
+        <div class="cards" style="margin-top: 24px;">
+          <div class="card">
+            <div class="icon">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <div class="card-content">
+              <h3>Global Technology</h3>
+              <p>Creating digital systems that connect innovation, industries, and future technology ecosystems.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES SECTION -->
+  <section class="values">
+    <div class="values-container">
+      <div class="values-header">
+        <h2>Core Values</h2>
+        <p>Principles that guide everything we create and build.</p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-box">
+          <i class="fa-solid fa-lightbulb"></i>
+          <h3>Innovation</h3>
+          <p>We constantly explore new technologies, ideas, and creative engineering solutions.</p>
+        </div>
+
+        <div class="value-box">
+          <i class="fa-solid fa-shield"></i>
+          <h3>Integrity</h3>
+          <p>Responsible AI development, transparency, and ethical technology practices.</p>
+        </div>
+
+        <div class="value-box">
+          <i class="fa-solid fa-users"></i>
+          <h3>Collaboration</h3>
+          <p>Great products are built through teamwork, shared vision, and collective creativity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact" id="contact">
+    <div class="contact-container">
+      <div class="contact-left">
+        <h2>Let’s build the future together.</h2>
+        <p>We collaborate with engineers, founders, creators, and businesses to design intelligent systems, AI-powered products, and scalable digital experiences.</p>
+      </div>
+
+      <div class="contact-cards">
+        <div class="card">
+          <div class="icon">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div class="card-content">
+            <h3>Email</h3>
+            <p>Business inquiries, partnerships, collaborations, and support.</p>
+            <a class="contact-link" href="mailto:irailecorp@gmail.com">irailecorp@gmail.com →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon">
+            <i class="fab fa-linkedin-in"></i>
+          </div>
+          <div class="card-content">
+            <h3>LinkedIn</h3>
+            <p>Follow our professional updates, company growth, and innovation journey.</p>
+            <a class="contact-link" href="https://linkedin.com/in/iraile-corporation-53a84b40a" target="_blank">IraIle Corporation →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon">
+            <i class="fab fa-instagram"></i>
+          </div>
+          <div class="card-content">
+            <h3>Instagram</h3>
+            <p>Explore designs, AI concepts, visuals, and future product ideas.</p>
+            <a class="contact-link" href="https://www.instagram.com/irailecorp?igsh=MXNmazBjZXl6Z2FzMw==" target="_blank">irailecorp →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <p>© 2026 IraIle Corporation — Engineering Future Intelligence.</p>
+      <div class="social">
+        <a href="https://linkedin.com/in/iraile-corporation-53a84b40a" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.instagram.com/irailecorp?igsh=MXNmazBjZXl6Z2FzMw==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="mailto:irailecorp@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE INTERFACE RIG -->
+  <script>
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const overlay = document.getElementById('overlay');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+    function toggleMenu() {
+      sidebar.classList.toggle('active');
+      overlay.classList.toggle('active');
+    }
+
+    if(hamburgerBtn) hamburgerBtn.addEventListener('click', toggleMenu);
+    if(closeBtn) closeBtn.addEventListener('click', toggleMenu);
+    if(overlay) overlay.addEventListener('click', toggleMenu);
+
+    sidebarLinks.forEach(link => {
+      link.addEventListener('click', toggleMenu);
+    });
+  </script>
+
+</body>
+</html>
